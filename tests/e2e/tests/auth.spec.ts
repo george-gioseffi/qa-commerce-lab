@@ -7,6 +7,7 @@ test.describe("Authentication & Session @auth @regression", () => {
 
     await expect(page.getByRole("heading", { name: "Welcome, New QA User" })).toBeVisible();
     await expect(homePage.logoutButton).toBeVisible();
+    await expect(homePage.authError).toBeHidden();
   });
 
   test("duplicate email registration displays conflict error", async ({ homePage }) => {
@@ -27,6 +28,7 @@ test.describe("Authentication & Session @auth @regression", () => {
   }) => {
     await homePage.login(isolatedUser.email, isolatedUser.password);
     await expect(homePage.logoutButton).toBeVisible();
+    await expect(homePage.authError).toBeHidden();
 
     await page.reload();
     await expect(homePage.logoutButton).toBeVisible();

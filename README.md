@@ -1,8 +1,18 @@
 # QA Commerce Lab
 
-[English version (README.en.md)](README.en.md)
+**Um e-commerce de demonstração para explorar automação de testes e engenharia de qualidade.**
 
-Portfólio prático de **QA Automation & Quality Engineering** aplicado a um e-commerce full-stack (`Node.js`, `TypeScript`, `Express`, `Prisma`, `PostgreSQL`, `React`, `Vite`), com suítes em múltiplas camadas, proteção contra condição de corrida no checkout, pipeline de CI no GitHub Actions e módulo **AI-Assisted QA** offline-first (`tools/ai-qa`).
+[Português](README.md) · [English](README.en.md) · [Roteiro de demonstração](docs/demonstracao.md) · [Plano de testes](docs/test-plan.md) · [Contrato da API](docs/openapi.yaml)
+
+[![CI](https://github.com/george-gioseffi/qa-commerce-lab/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/george-gioseffi/qa-commerce-lab/actions/workflows/ci.yml)
+
+O laboratório reúne uma loja fictícia em React e uma API em Node.js, com PostgreSQL. O percurso vai do catálogo ao checkout e ao histórico de pedidos. Sobre ele, as suítes verificam autenticação, estoque, concorrência, acessibilidade e contratos de API. O módulo AI-Assisted QA ajuda na triagem com uma base determinística e revisão humana.
+
+| Aplicação | Engenharia de qualidade | Execução |
+|---|---|---|
+| React · Vite · Express · Prisma | Vitest · Supertest · Playwright · axe-core | Node.js 22+ · PostgreSQL 16 · GitHub Actions |
+
+> **Tudo na loja é fictício.** A compra de demonstração registra um pedido no banco local, sem pagamento real.
 
 ---
 
@@ -60,20 +70,19 @@ docker compose up --build
 
 ### Opção 2: PostgreSQL local (sem Docker)
 
-1. Copie `.env.example` para `.env` na raiz e ajuste `DATABASE_URL` e `JWT_SECRET` para um banco local.
-2. Execute:
+Crie um banco PostgreSQL vazio e exclusivo para a demonstração. Copie `.env.example` para `apps/backend/.env` e ajuste `DATABASE_URL` para esse banco e `JWT_SECRET` para um segredo local. No Windows, use `Copy-Item .env.example apps/backend/.env`; no macOS ou Linux, use `cp .env.example apps/backend/.env`. `db:push` altera o esquema do banco indicado e `db:seed` inclui produtos e usuários de exemplo.
 
 ```bash
-npm install
+npm ci
 npm run db:generate
 npm run db:push
 npm run db:seed
 npm run dev
 ```
 
-Acessos padrão:
-- **Frontend:** `http://localhost:4173`
-- **Backend healthcheck:** `http://localhost:3333/health`
+Abra **http://localhost:4173**. Para experimentar a compra fictícia, entre com `qa.customer@example.com` e a senha de demonstração `Password123!`, adicione um produto ao carrinho e selecione **Complete fake checkout**. O pedido aparece em **Orders**. O backend responde em `http://localhost:3333/health`.
+
+Essas credenciais são públicas e servem somente para dados de demonstração. Use um banco de teste separado, terminado em `_test`, para as suítes que recriam dados.
 
 ---
 
