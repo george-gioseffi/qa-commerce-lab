@@ -1,8 +1,18 @@
 # QA Commerce Lab
 
-[Versão em Português (README.md)](README.md)
+**A demonstration store for exploring test automation and quality engineering.**
 
-A practical **QA Automation & Quality Engineering** portfolio built around a full-stack e-commerce application (`Node.js`, `TypeScript`, `Express`, `Prisma`, `PostgreSQL`, `React`, `Vite`), featuring multi-layer automated test suites, a checkout concurrency regression fix, GitHub Actions CI quality gates, and an offline-first **AI-Assisted QA** module (`tools/ai-qa`).
+[Português](README.md) · [English](README.en.md) · [Demo walkthrough](docs/demonstracao.md) · [Test plan](docs/test-plan.md) · [API contract](docs/openapi.yaml)
+
+[![CI](https://github.com/george-gioseffi/qa-commerce-lab/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/george-gioseffi/qa-commerce-lab/actions/workflows/ci.yml)
+
+The lab combines a fictional React store and a Node.js API backed by PostgreSQL. The journey covers the catalog, cart, checkout and order history. Test suites cover authentication, stock, concurrency, accessibility and API contracts. The AI-Assisted QA module supports triage with a deterministic baseline and human review.
+
+| Application | Quality engineering | Runtime |
+|---|---|---|
+| React · Vite · Express · Prisma | Vitest · Supertest · Playwright · axe-core | Node.js 22+ · PostgreSQL 16 · GitHub Actions |
+
+> **The store is fictional.** A demo checkout records an order in the local database without a real payment.
 
 ---
 
@@ -60,20 +70,19 @@ docker compose up --build
 
 ### Option 2: Local PostgreSQL (without Docker)
 
-1. Copy `.env.example` to `.env` at the repository root and set `DATABASE_URL` and `JWT_SECRET` for a local database.
-2. Run:
+Create a new, empty PostgreSQL database dedicated to the demo. Copy `.env.example` to `apps/backend/.env`, set `DATABASE_URL` to that database, and choose a local `JWT_SECRET`. On Windows use `Copy-Item .env.example apps/backend/.env`; on macOS or Linux use `cp .env.example apps/backend/.env`. `db:push` changes the schema of the specified database and `db:seed` adds sample products and users.
 
 ```bash
-npm install
+npm ci
 npm run db:generate
 npm run db:push
 npm run db:seed
 npm run dev
 ```
 
-Default endpoints:
-- **Frontend:** `http://localhost:4173`
-- **Backend healthcheck:** `http://localhost:3333/health`
+Open **http://localhost:4173**. To try the fictional purchase, sign in as `qa.customer@example.com` with the demo password `Password123!`, add a product to the cart, and select **Complete fake checkout**. The order appears under **Orders**. The backend health endpoint is `http://localhost:3333/health`.
+
+These public credentials are for demonstration data only. Use a separate database ending in `_test` for test suites that recreate data.
 
 ---
 

@@ -91,7 +91,8 @@ function App() {
   async function handleAuthSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAuthError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload =
       authMode === "register"
         ? {
@@ -113,7 +114,7 @@ function App() {
       localStorage.setItem("qa-commerce-auth", JSON.stringify(data));
       setAuth(data);
       await Promise.all([loadCart(data.token), loadOrders(data.token)]);
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Authentication failed.");
     }
